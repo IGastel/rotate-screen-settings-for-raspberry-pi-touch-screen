@@ -1,0 +1,17 @@
+Option B: Use a cron @reboot job
+
+Cron runs after the system fully boots, so it’s often simpler:
+
+crontab -e
+
+
+Add:
+
+@reboot sleep 10 && DISPLAY=:0 xrandr --output DSI-1 --rotate right
+
+
+sleep 10 ensures X and DSI are ready
+
+No need to touch systemd
+
+Works reliably on FPP
