@@ -1,0 +1,21 @@
+1. Permanent touch-rotation udev rule
+
+Create:
+
+sudo nano /etc/udev/rules.d/99-touch-rotation.rules
+
+
+Insert:
+
+ATTRS{name}=="10-0038 generic ft5x06 (00)", ENV{LIBINPUT_CALIBRATION_MATRIX}="0 1 0 -1 0 1 0 0 1"
+
+
+Save and exit.
+
+Reload udev:
+
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+
+
+This permanently applies the correct 90° clockwise (right) touch mapping.
