@@ -7,7 +7,7 @@ crontab -e
 
 Add:
 
-@reboot sleep 10 && DISPLAY=:0 xrandr --output DSI-1 --rotate right
+@reboot sleep 20 && DISPLAY=:0 XAUTHORITY=/home/fpp/.Xauthority xrandr --output DSI-1 --rotate right >> /home/fpp/rotate.log 2>&1
 
 
 sleep 10 ensures X and DSI are ready
